@@ -1,0 +1,47 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>PulseDesk · Satisfaction predictor</title><link rel="icon" href="/logo.svg"><link rel="stylesheet" href="/base.css"><link rel="stylesheet" href="/style.css"></head>
+<body>
+<header><div class="page row between">
+  <div class="row brand"><img src="/logo.svg" width="36" height="36" alt="">PulseDesk</div>
+  <div class="row"><button id="history"><i data-icon="clock"></i>History</button><button id="model"><i data-icon="chart"></i>Model report</button></div>
+</div></header>
+<main class="page">
+  <div class="intro row between wrap"><div><h1>Customer satisfaction</h1><p>Predict how a support case may end and plan your next reply.</p></div>
+    <div id="presets" class="row" role="group" aria-label="Example cases"><button>Typical</button><button>At risk</button><button>Happy</button></div>
+  </div>
+  <div class="layout">
+    <section class="panel inputs">
+      <div class="row between"><h2 class="row"><i data-icon="sliders"></i>Case details</h2><button id="reset"><i data-icon="reset"></i>Reset</button></div>
+      <div id="fields"></div>
+      <div class="row between save"><span>Updates as you edit</span><button class="primary" id="save"><i data-icon="bookmark"></i>Save case</button></div>
+    </section>
+    <div id="result">
+      <section class="panel hero" aria-live="polite">
+        <div class="row score">
+          <div class="gauge"><svg viewBox="0 0 120 120" aria-hidden="true"><circle cx="60" cy="60" r="52"/><circle id="progress" cx="60" cy="60" r="52" pathLength="100"/></svg><strong id="value">…</strong></div>
+          <div><div class="eyebrow">Satisfaction estimate</div><h2 id="label">Calculating…</h2><span id="explain">Random forest · 41 trees</span></div>
+        </div>
+        <div class="what row between"><div><b>What if service improves?</b><p id="change"></p></div><button id="simulate">Try it<i data-icon="arrow"></i></button></div>
+      </section>
+      <section class="panel tips">
+        <h2 class="row"><i data-icon="spark"></i>Recommended actions</h2>
+        <div id="tips"></div>
+      </section>
+    </div>
+  </div>
+  <footer class="row between wrap"><span>Trained on 2,000 synthetic cases. For classroom use.</span><a href="/support.csv" download class="btn"><i data-icon="download"></i>Training dataset</a></footer>
+</main>
+<dialog id="report"><div class="pad">
+  <div class="row between"><h2>Model report</h2><button class="close" aria-label="Close report"><i data-icon="close"></i></button></div>
+  <div id="metrics"></div>
+  <p>Each bar shows the average loss of test accuracy after randomly shuffling that feature eight times. A larger drop indicates more reliance on that feature.</p>
+  <a class="btn primary" href="/metrics.json" download><i data-icon="download"></i>Export metrics</a>
+</div></dialog>
+<dialog id="cases"><div class="pad">
+  <div class="row between"><h2>Saved cases</h2><button class="close" aria-label="Close history"><i data-icon="close"></i></button></div>
+  <p>Up to 30 cases are stored in this browser. Select one to restore its inputs.</p>
+  <div id="entries"></div><div class="row between" id="actions"><button id="export" class="primary"><i data-icon="download"></i>Export CSV</button><button id="clear">Clear history</button></div>
+</div></dialog>
+<div class="toast" role="status" hidden></div>
+<script type="module" src="/app.js"></script></body></html>
